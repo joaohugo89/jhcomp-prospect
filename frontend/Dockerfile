@@ -22,7 +22,7 @@ ENV VITE_API_BASE_URL=/api/v1
 RUN npm run build
 
 # ---------- Estagio 2: runtime ----------
-FROM nginx:1.29-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 
 COPY --from=build /build/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
